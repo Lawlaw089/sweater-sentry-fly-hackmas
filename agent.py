@@ -100,7 +100,7 @@ def discover_github_gateway(runner=subprocess.run) -> str:
     """
     exe = shutil.which("sprite-env") or "/.sprite/bin/sprite-env"
     try:
-        out = runner([exe, "connectors", "find", "github", "--json"],
+        out = runner([exe, "connectors", "find", "github"],
                      capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise ConnectorError(
